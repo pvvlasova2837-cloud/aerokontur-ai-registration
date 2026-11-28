@@ -4,124 +4,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Регистрация на технологические мероприятия АЭРОКОНТУР.">
   <title>АЭРОКОНТУР — регистрация</title>
+
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 30px 16px;
       min-height: 100vh;
       font-family: Arial, sans-serif;
-      background: #101820;
-      color: #fff;
+      color: #eef4ff;
+      background: #081426;
       display: flex;
       justify-content: center;
       align-items: center;
+      padding: 30px 16px;
     }
 
     .container {
       width: 100%;
-      max-width: 520px;
-      padding: 30px;
-      background: #1c2933;
-      border-radius: 16px;
+      max-width: 650px;
+      background: #10233d;
+      border: 1px solid #294361;
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: 0 20px 60px #0005;
     }
 
-    h1 { margin-top: 0; font-size: 28px; }
-    p { color: #b8c5ce; line-height: 1.5; }
+    .logo {
+      color: #75c8ff;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin: 18px 0 10px;
+    }
+
+    .subtitle {
+      color: #a9bad0;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
 
     label {
       display: block;
-      margin: 18px 0 7px;
+      margin: 19px 0 8px;
       font-size: 14px;
+      font-weight: bold;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #53636e;
-      border-radius: 8px;
-      background: #101820;
+      padding: 14px;
+      border: 1px solid #38516f;
+      border-radius: 9px;
+      background: #091a30;
       color: white;
-      font: inherit;
+      font-size: 15px;
     }
 
-    textarea { min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #75c8ff;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
 
     button {
       width: 100%;
-      margin-top: 22px;
-      padding: 14px;
+      margin-top: 26px;
+      padding: 16px;
       border: 0;
-      border-radius: 8px;
-      background: #e0a83e;
-      color: #101820;
+      border-radius: 9px;
+      background: #168bd0;
+      color: white;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    button:disabled { opacity: .6; cursor: wait; }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
 
-    #result { margin-top: 16px; }
+    #result {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 9px;
+      line-height: 1.5;
+    }
+
+    .success { display: block !important; background: #164b3c; }
+    .error { display: block !important; background: #653333; }
+
+    .note {
+      margin-top: 22px;
+      color: #8299b5;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 500px) {
+      .container { padding: 25px 20px; }
+      h1 { font-size: 26px; }
+    }
   </style>
 </head>
+
 <body>
   <main class="container">
-    <h1>АЭРОКОНТУР</h1>
-    <p>Регистрация на мероприятия и события в сфере беспилотной робототехники.</p>
+    <div class="logo">АЭРОКОНТУР / TECHNOLOGY</div>
+
+    <h1>Регистрация на мероприятие</h1>
+
+    <p class="subtitle">
+      Оставьте заявку на участие в технологических мероприятиях
+      АЭРОКОНТУР, посвящённых беспилотной робототехнике.
+    </p>
 
     <form id="registrationForm">
-      <label for="name">Имя</label>
-      <input id="name" name="name" type="text" required maxlength="100"
-             placeholder="Введите имя">
+      <label for="name">Имя *</label>
+      <input id="name" name="name" type="text"
+             placeholder="Например, Алексей"
+             maxlength="80" required>
 
-      <label for="email">Электронная почта</label>
-      <input id="email" name="email" type="email" required maxlength="150"
-             placeholder="example@mail.com">
+      <label for="email">Email *</label>
+      <input id="email" name="email" type="email"
+             placeholder="example@example.com"
+             maxlength="120" required>
 
-      <label for="event">Мероприятие</label>
+      <label for="event">Мероприятие *</label>
       <select id="event" name="event" required>
         <option value="">Выберите мероприятие</option>
         <option value="День робототехники">День робототехники</option>
-        <option value="Выставка БПЛА">Выставка БПЛА</option>
-        <option value="Мастер-класс">Мастер-класс</option>
+        <option value="Технологический день БПЛА">Технологический день БПЛА</option>
+        <option value="Знакомство с беспилотными системами">Знакомство с беспилотными системами</option>
       </select>
 
-      <label for="date">Дата мероприятия</label>
+      <label for="date">Дата мероприятия *</label>
       <input id="date" name="date" type="date" required>
 
       <label for="comment">Комментарий</label>
-      <textarea id="comment" name="comment" maxlength="1000"
-                placeholder="Дополнительная информация"></textarea>
+      <textarea id="comment" name="comment"
+                maxlength="500"
+                placeholder="Дополнительная информация (необязательно)"></textarea>
 
-      <button id="submitButton" type="submit">Отправить заявку</button>
-      <p id="result" role="status" aria-live="polite"></p>
+      <button id="submitButton" type="submit">
+        Отправить заявку
+      </button>
+
+      <div id="result" role="status" aria-live="polite"></div>
     </form>
+
+    <p class="note">
+      * Обязательные поля. Форма предназначена для учебного
+      тестирования. Используйте только вымышленные данные.
+    </p>
   </main>
 
   <script>
-    // Вставь сюда URL своего опубликованного Google Apps Script Web App.
-    const SCRIPT_URL = "ВСТАВЬ_URL_GOOGLE_APPS_SCRIPT";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxS1yWULKRvCSLmkdu_HFbqUIOMgpL_NHElEZ-0rVsY9UMadonBGsxy0BizDtMhuwqC/exec";
 
     const form = document.getElementById("registrationForm");
     const button = document.getElementById("submitButton");
     const result = document.getElementById("result");
 
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", async function(e) {
       e.preventDefault();
 
       if (!form.reportValidity()) return;
 
-      if (SCRIPT_URL === "ВСТАВЬ_URL_GOOGLE_APPS_SCRIPT") {
-        result.textContent = "Не настроен адрес обработчика формы.";
-        return;
-      }
-
-      const data = Object.fromEntries(new FormData(form).entries());
-
       button.disabled = true;
-      result.textContent = "Отправляем заявку...";
+      button.textContent = "Отправляем...";
+      result.className = "";
+      result.style.display = "none";
+
+      const data = {
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim(),
+        event: form.elements.event.value,
+        date: form.elements.date.value,
+        comment: form.elements.comment.value.trim()
+      };
 
       try {
         await fetch(SCRIPT_URL, {
@@ -133,13 +205,19 @@
           body: JSON.stringify(data)
         });
 
-        result.textContent = "Заявка отправлена! Спасибо за регистрацию.";
+        result.textContent =
+          "Заявка отправлена! Спасибо за регистрацию.";
+        result.className = "success";
         form.reset();
+
       } catch (error) {
-        result.textContent = "Не удалось отправить заявку. Попробуйте ещё раз.";
-      } finally {
-        button.disabled = false;
+        result.textContent =
+          "Не удалось отправить заявку. Попробуйте ещё раз.";
+        result.className = "error";
       }
+
+      button.disabled = false;
+      button.textContent = "Отправить заявку";
     });
   </script>
 </body>

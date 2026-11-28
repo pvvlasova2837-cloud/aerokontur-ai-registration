@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АЭРОКОНТУР — регистрация</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #101820;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      padding: 30px;
+      background: #1c2933;
+      border-radius: 16px;
+    }
+
+    h1 { margin-top: 0; font-size: 28px; }
+    p { color: #b8c5ce; line-height: 1.5; }
+
+    label {
+      display: block;
+      margin: 18px 0 7px;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #53636e;
+      border-radius: 8px;
+      background: #101820;
+      color: white;
+      font: inherit;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #e0a83e;
+      color: #101820;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; cursor: wait; }
+
+    #result { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>АЭРОКОНТУР</h1>
+    <p>Регистрация на мероприятия и события в сфере беспилотной робототехники.</p>
+
+    <form id="registrationForm">
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" required maxlength="100"
+             placeholder="Введите имя">
+
+      <label for="email">Электронная почта</label>
+      <input id="email" name="email" type="email" required maxlength="150"
+             placeholder="example@mail.com">
+
+      <label for="event">Мероприятие</label>
+      <select id="event" name="event" required>
+        <option value="">Выберите мероприятие</option>
+        <option value="День робототехники">День робототехники</option>
+        <option value="Выставка БПЛА">Выставка БПЛА</option>
+        <option value="Мастер-класс">Мастер-класс</option>
+      </select>
+
+      <label for="date">Дата мероприятия</label>
+      <input id="date" name="date" type="date" required>
+
+      <label for="comment">Комментарий</label>
+      <textarea id="comment" name="comment" maxlength="1000"
+                placeholder="Дополнительная информация"></textarea>
+
+      <button id="submitButton" type="submit">Отправить заявку</button>
+      <p id="result" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    // Вставь сюда URL своего опубликованного Google Apps Script Web App.
+    const SCRIPT_URL = "ВСТАВЬ_URL_GOOGLE_APPS_SCRIPT";
+
+    const form = document.getElementById("registrationForm");
+    const button = document.getElementById("submitButton");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      if (SCRIPT_URL === "ВСТАВЬ_URL_GOOGLE_APPS_SCRIPT") {
+        result.textContent = "Не настроен адрес обработчика формы.";
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      button.disabled = true;
+      result.textContent = "Отправляем заявку...";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(data)
+        });
+
+        result.textContent = "Заявка отправлена! Спасибо за регистрацию.";
+        form.reset();
+      } catch (error) {
+        result.textContent = "Не удалось отправить заявку. Попробуйте ещё раз.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
